@@ -2,11 +2,10 @@
   "mcpServers": {
     "gitnexus": {
       "type": "stdio",
-      "command": "npx",
+      "command": "sh",
       "args": [
-        "-y",
-        "gitnexus",
-        "mcp"
+        "-c",
+        "PATH=\"$PATH:/opt/homebrew/bin\"; if command -v gitnexus >/dev/null; then exec gitnexus mcp; else exec npx -y gitnexus mcp; fi"
       ],
       "env": {}
     }
